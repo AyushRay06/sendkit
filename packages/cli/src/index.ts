@@ -3,21 +3,21 @@ import { Command } from "commander";
 import { z } from "zod";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
-// import { sendTelegramMessage } from "@cwa-dev/sendkit-core";
+import { sendTelegramMessage } from "@cwa-dev/sendkit-core";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const program = new Command();
-// const configPath = join(homedir(), ".config", "sendkit", "config.json");
-// const cliConfigSchema = z.object({
-//   telegramBotToken: z.string().min(1).optional(),
-// });
+const configPath = join(homedir(), ".config", "sendkit", "config.json");
+const cliConfigSchema = z.object({
+  telegramBotToken: z.string().min(1).optional(),
+});
 
-// function writeTelegramBotToken(token: string) {
-//   mkdirSync(dirname(configPath), { recursive: true });
-//   writeFileSync(configPath, `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`, {
-//     mode: 0o600,
-//   });
-// }
+function writeTelegramBotToken(token: string) {
+  mkdirSync(dirname(configPath), { recursive: true });
+  writeFileSync(configPath, `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`, {
+    mode: 0o600,
+  });
+}
 
 function getTelegramBotToken() {
   if (!existsSync(configPath)) {
