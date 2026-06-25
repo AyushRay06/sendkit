@@ -1,0 +1,9 @@
+!.env.example 
+# explicitely push this to git hub
+
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+*.log
